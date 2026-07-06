@@ -15,9 +15,9 @@
         <header class="article-header m-5">
             <h1 class="article-title d-flex justify-content-center">文章標題:<?=$result['title']?></h1>
             <time class="article-date d-flex justify-content-end">文章發布日期:<?=$result['date']?></time>
-            <div class="article-body m-5 p-3 border">
+            <section class="article-body m-5 p-3 border">
             <?=$result['content']?>
-            </div>
+            </section>
         </header>
     </div>
 </body>

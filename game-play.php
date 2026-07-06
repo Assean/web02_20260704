@@ -8,28 +8,10 @@
 <body>
     <div id="game-play">
         <?php include_once 'inc/header.php'; ?>
-        <?php $id=$_GET['id']?>
-            <?php if($id == 1){?>
-                <div class="current-game-title"></div>
+        <?php $id=$_GET['id'];$game = $pdo->query("SELECT * FROM `games` WHERE `id` = '$id'")->fetch();?>
+                <div class="current-game-title"><?= $game['title'];  ?></div>
                 <section class="game-area"></section>
-                <iframe src="./games/1/index.html" frameborder="0" class="game-frame"></iframe>
-            <?php}elseif($id == 2){?>
-                <div class="current-game-title"></div>
-                <section class="game-area"></section>
-                <iframe src="./games/2/index.html" frameborder="0" class="game-frame"></iframe>
-            <?php }elseif($id == 3){ ?>
-                <div class="current-game-title"></div>
-                <section class="game-area"></section>
-                <iframe src="./games/3/index.html" frameborder="0" class="game-frame"></iframe>
-            <?php }elseif($id == 4){ ?>
-                <div class="current-game-title"></div>
-                <section class="game-area"></section>
-                <iframe src="./games/4/index.html" frameborder="0" class="game-frame"></iframe>
-            <?php }else{ ?>
-                <div class="current-game-title"></div>
-                <section class="game-area"></section>
-                <iframe src="./games/5/index.html" frameborder="0" class="game-frame"></iframe>
-            <?php } ?>
+                <iframe src="<?=$game['url']?>" width="550" height="550" frameborder="0" class="game-frame"></iframe>
     </div>
 </body>
 </html>

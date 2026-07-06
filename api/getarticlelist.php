@@ -12,7 +12,7 @@
         $list[]=[
             "title"=> $row['title'],
             "date"=> $row['date'],
-            "body"=> mb_substr($row['content'],0,100,"UTF-8")
+            "body"=> mb_substr($row['content'],0,100,"UTF-8")   
         ];
     }
 

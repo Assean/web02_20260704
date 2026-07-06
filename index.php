@@ -10,18 +10,16 @@
         <?php include_once 'inc/header.php'; ?>
         <section class="articles m-5">
             <h1 class="h2 d-flex justify-content-center">文章區塊</h1>
+            <?php 
+            $articles = $pdo->query("SELECT * FROM `articles`");
+            foreach($articles as $article){ ?>
             <article class="article-item border m-3 p-2">
-                <div class="article-title p-1">文章標題:1</div>
-                <time class="article-date p-1">發布日期:</time>
-                <div class="article-excerpt p-1">文章摘要:</div>
-                <a href="./article.php?id=1" class="article-readmore d-flex justify-content-center btn btn-primary m-2">閱讀更多</a>
+                <div class="article-title p-1">文章標題:<?=$article['title']?></div>
+                <time class="article-date p-1">發布日期:<?=$article['date']?></time>
+                <div class="article-excerpt p-1">文章摘要:<?=mb_substr($article['content'],0,20)?></div>
+                <a href="./article.php?id=<?=$article['id']?>" class="article-readmore d-flex justify-content-center btn btn-primary m-2">閱讀更多</a>
             </article>
-            <article class="article-item border m-3 p-2">
-                <div class="article-title p-1">文章標題:2</div>
-                <time class="article-date p-1">發布日期:</time>
-                <div class="article-excerpt p-1">文章摘要:</div>
-                <a href="./article.php?id=2" class="article-readmore d-flex justify-content-center btn btn-primary m-2">閱讀更多</a>
-            </article>
+            <?php } ?>
         </section>
         <hr>
         <aside class="notifications m-5">

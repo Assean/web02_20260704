@@ -8,7 +8,7 @@
 <body>
     <div id="login">
         <?php include_once 'inc/header.php'; ?>
-        <form action="./api/login.php" method="post" class="register-form m-5">
+        <form action="./api/login.php" method="post" class="login-form m-5">
             <div class="username">
                 <label for="username">帳號</label>
                 <input type="text" name="username" id="username" class="username-input form-control w-25 m-2 ">
@@ -17,8 +17,8 @@
                 <label for="password">密碼</label>
                 <input type="password" name="password" id="password" class="password-input form-control w-25 m-2">
             </div>
-            <button class="login-submit btn btn-info">送出</button>
+            <button class="login-submit-button btn btn-info">送出</button>
         </form>
     </div>
 </body>
-</html>
+</html> 

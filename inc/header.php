@@ -1,7 +1,7 @@
 <?php include_once "api/db.php";?>
 <link rel="stylesheet" href="assets/css/bootstrap.css">
-<script src="assets/js/bootstrap.js"></script>
 <script src="assets/js/jqueryv3.7.1.js"></script>
+<script src="assets/js/bootstrap.js"></script>
 
 <header class="site-header">
     <div class="brand">

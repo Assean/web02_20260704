@@ -16,7 +16,7 @@
         </form>
 
         <div class="search-result-list">
-            <?php $sk = $_SESSION['search_key'];foreach($sk as $skk){ ?>
+            <?php $sk = $_SESSION['search_key'] ?? [];foreach($sk as $skk){ ?>
                 <div class="search-result-item">
                     <div class="result-username"><?=$skk['username']?></div>
                     <a href="./friends-page.php?username=<?=$skk['username']?>" class="view-profile-link">前往個人檔案頁面</a>
