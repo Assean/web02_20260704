@@ -9,7 +9,7 @@
 
 
     foreach($articles as $row){
-        $list[]=[
+        $list[]=[T
             "title"=> $row['title'],
             "date"=> $row['date'],
             "body"=> mb_substr($row['content'],0,100,"UTF-8")   
