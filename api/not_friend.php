@@ -1,8 +1,16 @@
 <?php
     include_once "db.php";
-    $sender_user = $_GET['sender_user'];
-    $receiver_user = $_GET['receiver_user'];
-    $friends_table = ("SELECT * FROM `friends` WHERE `sender_user` = '$sender_user' AND `receiver_user` = $receiver_user");
-    if($friends_table['sender_user'] == $sender_user AND $friends_table['receiver_user'] == $receiver_user){
-        $sql = $pdo->exec("DELETE FROM `friends` WHERE `sender` = $sender_user AND $friends_table['receiver_user'] == $receiver_user");
+    
+    // 直接從 GET 取得獨立的參數
+    $y_user = $_GET['y_user'];
+    // $receiver = $_GET['receiver'];
+    
+    // 直接執行刪除指令
+    $pdo->exec("DELETE FROM `friends` WHERE (`sender_user` = '$y_user' OR `receiver_user` = '$y_user') AND `status` = 'accepted'");
+    if(!isset($_SESSION['search_key'])){
+        unset($_SESSION['search_key']);
+        header("location:../friends.php");
+    }else{
+        header("location:../friends.php");
     }
+?>

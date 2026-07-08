@@ -17,7 +17,7 @@
         </div>
 
         <?php $get_articles = $pdo->query("SELECT * FROM `articles` WHERE `WP` = '$s_username'")->fetchAll();
-        if($get_articles < 1){
+        if(count($get_articles) < 1){
             echo "尚未發布任何文章";
         }else{
         ?>
@@ -35,10 +35,26 @@
             </div>
             <?php } ?>
         </div>
-        <?php $status = $_GET['status'];if($status == "accepted"){?>
-        <button class="btn btn-danger m-4" onclick="location.href=''">移除好友</button>
-        <?php }else{
-
-        } ?>
+        
+        <?php 
+        $status = $_GET['status'] ?? '';
+        if($status == "accepted"){
+        ?>
+            <button class="btn btn-danger m-4" onclick="location.href='api/not_friend.php?status=friend&y_user=<?=$s_username?>'">移除好友</button>
+        <?php 
+        }else{
+            $snot = $pdo->query("SELECT * FROM `friends` WHERE 
+                (`sender_user` = '{$_SESSION['user']}' AND `receiver_user` = '$s_username') 
+                OR 
+                (`sender_user` = '$s_username' AND `receiver_user` = '{$_SESSION['user']}')
+            ")->fetchAll();
+            
+            if(count($snot) < 1){ 
+        ?>
+                <button class="btn btn-info m-4 bbbtn" onclick="location.href='api/add_friend.php?y_user=<?=$get_user['username']?>'">申請好友</button>
+        <?php 
+            } 
+        } 
+        ?>
 </body>
 </html>
